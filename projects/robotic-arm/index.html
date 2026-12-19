@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="I’m exploring a design for a small robotic arm with internal wiring, brushless DC (BLDC) motors and a target payload of about 500 g."><link rel="icon" href="data:,"><title>Vid Rajh — Compact robotic arm</title><link rel="canonical" href="https://vidrajh.github.io/projects/robotic-arm/"><meta property="og:url" content="https://vidrajh.github.io/projects/robotic-arm/"><meta property="og:type" content="website"><meta property="og:title" content="Vid Rajh — Compact robotic arm"><meta property="og:description" content="I’m exploring a design for a small robotic arm with internal wiring, brushless DC (BLDC) motors and a target payload of about 500 g."><meta name="color-scheme" content="light dark"><script>
+      (() => {
+        const key = 'portfolio-theme';
+        const root = document.documentElement;
+        const device = matchMedia('(prefers-color-scheme: dark)');
+        function restore() {
+          try {
+            const value = localStorage.getItem(key);
+            if (value === 'dark' || value === 'light') root.dataset.theme = value;
+            else delete root.dataset.theme;
+          } catch { /* The toggle still works for this page without storage. */ }
+        }
+        restore(); // Apply a saved preference before the first paint.
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.querySelector('#theme-toggle');
+          const select = document.querySelector('#theme-choice');
+          function sync() {
+            const mode = root.dataset.theme || 'system';
+            const dark = mode === 'dark' || (mode === 'system' && device.matches);
+            button.setAttribute('aria-pressed',String(dark));
+            button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+            select.value = mode;
+          }
+          function change(mode) {
+            if (mode === 'system') delete root.dataset.theme;
+            else root.dataset.theme = mode;
+            sync();
+            try {
+              if (mode === 'system') localStorage.removeItem(key);
+              else localStorage.setItem(key,mode);
+            } catch {}
+          }
+          button.addEventListener('click',()=>change(button.getAttribute('aria-pressed')==='true' ? 'light' : 'dark'));
+          select.addEventListener('change',()=>change(select.value));
+          device.addEventListener('change',sync);
+          window.addEventListener('pageshow',()=>{restore();sync()});
+          window.addEventListener('storage',e=>{
+            if (e.key===key || e.key===null) {restore();sync()}
+          });
+          sync();
+          button.hidden = false;
+          select.parentElement.hidden = false;
+        });
+      })();
+    </script><link rel="stylesheet" href="/_astro/Shell.DhRYn6vu.css"><link rel="stylesheet" href="/_astro/_..L0CuKmOi.css"></head><body id="top"><a class="skip" href="#main">Skip to content</a><header class="wrap"><nav class="bar" aria-label="Main"><a class="brand" href="/">Vid Rajh</a><a href="/#projects">Projects</a><a href="/#about">About</a><a href="#contact">Contact</a><button id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path><g class="sun"><circle cx="12" cy="12" r="4.25"></circle><path d="M12 1.5v2.2m0 16.6v2.2M1.5 12h2.2m16.6 0h2.2M4.6 4.6l1.55 1.55m11.7 11.7 1.55 1.55m0-14.8-1.55 1.55m-11.7 11.7L4.6 19.4"></path></g></svg></button></nav></header><main id="main" class="wrap"><article class="study"><a class="back" href="/#projects">← All projects</a><div class="overview text-only"><div><div class="meta mono"><span class="project-type">Personal</span><span class="discipline-label">Robotics</span><span class="project-status" data-status="Planned"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5" stroke-dasharray="2.4 2.15"></circle></svg>Planned</span></div><h1>Compact robotic arm</h1><p>I’m exploring a design for a small robotic arm with internal wiring, brushless DC (BLDC) motors and a target payload of about 500 g.</p></div></div><div class="study-footer"><a class="back" href="/#projects">← All projects</a><a class="next" href="/projects/battery-monitor/"><span class="mono">Next project</span>Smaug’s battery pack →</a></div></article></main><footer id="contact" class="wrap"><div class="contact"><h2>Get in touch</h2><a class="social github" href="https://github.com/vidrajh">GitHub <span aria-hidden="true">↗</span></a><a class="social linkedin" href="https://www.linkedin.com/in/vid-rajh/">LinkedIn <span aria-hidden="true">↗</span></a></div><div class="foot"><p>Vid Rajh</p><label class="theme-settings" hidden>Theme<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><a href="#top">Back to top ↑</a></div></footer></body></html><script type="module">var e=document.querySelector(`.section-menu`);e?.addEventListener(`click`,t=>{t.target.closest(`a`)&&!t.ctrlKey&&!t.metaKey&&!t.shiftKey&&(e.open=!1)});var t=[...document.querySelectorAll(`.contents a`)];if(t.length){let e=[...document.querySelectorAll(`.prose h2`)],n=-1;function r(){let r=e.reduce((e,t,n)=>t.getBoundingClientRect().top<=window.innerHeight*.35?n:e,0),i=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2,a=e.findIndex(e=>e.matches(`:target`)),o=e[a]?.getBoundingClientRect().top;o>=0&&(i||o<=window.innerHeight*.1)?r=a:i&&(r=e.length-1),r!==n&&(t[n]?.removeAttribute(`aria-current`),t[r]?.setAttribute(`aria-current`,`location`),n=r)}r(),window.addEventListener(`scroll`,r,{passive:!0}),window.addEventListener(`resize`,r),window.addEventListener(`hashchange`,r)}</script>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vidrajh.github.io/sitemap.xml
